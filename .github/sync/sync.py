@@ -130,7 +130,9 @@ s = re.sub(r'<meta name="twitter:title" content="[^"]*">', f'<meta name="twitter
 s = re.sub(r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{esc(OGD)}">', s)
 s = re.sub(r'<meta name="twitter:image" content="[^"]*">', f'<meta name="twitter:image" content="{OGI}">', s)
 s = re.sub(r'<meta name="twitter:image:alt" content="[^"]*">', '<meta name="twitter:image:alt" content="MTG, Your Digital Architect: multiple streams of income">', s)
-s = re.sub(r'<link rel="icon"[^>]*>', '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" href="/images/favicon.png">', s, count=1)
+# the MTG TRIBE logo as the favicon (MTG, 28 Nov 2026), from musathegiant.com's own files (OWN below keeps these addresses local)
+s = re.sub(r'<link rel="icon"[^>]*>', '<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" type="image/png" href="/images/favicon.png?v=2">', s, count=1)
+s = re.sub(r'<link rel="apple-touch-icon"[^>]*>', '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">', s, count=1)
 s = s.replace("location.hostname==='mtgtribe.com'", "location.hostname==='www.musathegiant.com'")
 
 ld = {
@@ -163,6 +165,7 @@ s = sub(s, r'<script type="application/ld\+json">.*?</script>',
 LOCAL = ('/assets/tribe/tribe.css', '/assets/tribe/tribe-scene.js', '/assets/tribe/cntn-live.js', '/assets/tribe/to-top.js',
          '/assets/tribe/bottom-nav.js', '/assets/video-return.js', '/assets/wa-message.js', '/assets/zoom-cta.js', '/assets/updown.js')
 MAP = {'/': '/', '/dashboard/': '/dashboard.html', '/dashboard/#streams': '/#streams', '/group/': TRIBE + '/group/'}
+OWN = ('/favicon.svg', '/images/favicon.png', '/apple-touch-icon.png', '/favicon.ico')   # musathegiant.com's own icon files
 
 
 def addr(u):
@@ -171,7 +174,7 @@ def addr(u):
     bare = u.split('?')[0]
     if u in MAP:
         return MAP[u]
-    if bare in LOCAL:
+    if bare in LOCAL or bare in OWN:
         return u
     return TRIBE + u
 
