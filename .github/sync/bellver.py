@@ -56,6 +56,10 @@ def fix(u, attr):
 
 
 def convert(s, p):
+    # The canonical names bellveraffiliates.com, the main Bellver guide, so the copy here never competes with it in search
+    # (Google Search Console, 30 Nov 2026: "Duplicate, Google chose different canonical than user"). It is set aside before the
+    # links are moved to musathegiant.com, and written back as the matching bellveraffiliates.com address.
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', '<!--bv-canonical-->', s, count=1)
     def attr(m):
         a, v = m.group(1), m.group(2)
         if a == 'srcset':
@@ -66,7 +70,7 @@ def convert(s, p):
     s = re.sub(r' (href|src|srcset|poster|action|data-[\w-]+)="([^"]*)"', attr, s)
     s = re.sub(r'url\((["\']?)(/[^)"\']+)\1\)', lambda m: f'url({m.group(1)}{fix(m.group(2), "src")}{m.group(1)})', s)
     # Up and Down on musathegiant.com load from this site (bellver.js asks for /assets/updown.js, which exists here)
-    return s
+    return s.replace('<!--bv-canonical-->', f'<link rel="canonical" href="{BVA}/{p}">', 1)
 
 
 out, problems = {}, []
@@ -80,6 +84,8 @@ for p in PAGES:
         problems.append(f'{p or "home"}: does not look like the Bellver guide')
         continue
     t = convert(s, p)
+    if f'<link rel="canonical" href="{BVA}/{p}">' not in t:
+        problems.append(f'{p or "home"}: its canonical is not bellveraffiliates.com')
     left = re.findall(r' (?:href|src|srcset)="(/(?!cards/bellvercards/|favicon\.svg|assets/updown\.js|about|dashboard|cards/|[\w-]+\.html)[^"]*)"', t)
     if left:
         problems.append(f'{p or "home"}: addresses left unchanged: {left[:5]}')
