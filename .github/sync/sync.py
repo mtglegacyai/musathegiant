@@ -104,7 +104,12 @@ def link(s, cls='', label=None):
     a = f'<a{" class=" + chr(34) + cls + chr(34) if cls else ""} href="{esc(u)}"'
     if ext(u):
         a += f' target="_blank" rel="{rel(s)}"'
-    return a + f'>{esc(label or s["name"])}' + ('<span class="sr-only"> (opens in a new tab)</span>' if ext(u) else '') + '</a>'
+    return a + f'>{esc(label or s["name"])}{moji(s)}' + ('<span class="sr-only"> (opens in a new tab)</span>' if ext(u) else '') + '</a>'
+
+
+def moji(s):
+    """MTG's #1 stream carries one animated emoji (streams.json "emoji"; MTG, 10 Dec 2026: PRENET with a trophy). CSS .topmoji in tribe.css and pages.css"""
+    return f'<span class="topmoji" aria-hidden="true">{esc(s["emoji"])}</span>' if s.get('emoji') else ''
 
 
 # ------------------------------------------------------------------ 2. the home page
@@ -215,7 +220,7 @@ for i, x in enumerate(streams):
     cards.append(
         f'<article class="ms-card glass rv{" ms-top" if i == 0 else ""}" style="--d:{i % 3}" id="s-{esc(x["id"])}">'
         f'<div class="ms-row"><span class="ms-n">#{i + 1}</span><span class="ms-badge">{esc(x.get("badge", ""))}</span></div>'
-        f'<h3><span class="ms-name">{esc(x["name"])}</span>{esc(x["tag"])}</h3>'
+        f'<h3><span class="ms-name">{esc(x["name"])}{moji(x)}</span>{esc(x["tag"])}</h3>'
         f'<p>{esc(x.get("blurb", ""))}</p><ul class="ms-facts">{facts}</ul>'
         f'<a class="btn {"btn-gold" if i == 0 else "btn-glass"} ring ms-go" href="{esc(u)}"{tgt}>{esc(x.get("cta", "Open the guide"))}'
         f'<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>{"<span class=sr-only> (opens in a new tab)</span>" if ext(u) else ""}</a></article>')
@@ -272,6 +277,7 @@ CSS = '''<style>
 .ms-n{font:400 2.4rem/1 var(--f-d);color:transparent;-webkit-text-stroke:1px rgba(var(--gold-rgb),.75)}
 .ms-badge{padding:6px 11px;border-radius:99px;font:700 11px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#ffd98e;background:rgba(var(--gold-rgb),.12);box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.35)}
 .ms-card h3{margin:0;font:800 1.25rem/1.25 var(--f-b);color:var(--text);overflow-wrap:anywhere}
+.ms-name .topmoji{-webkit-text-fill-color:initial;color:#fff;background:none}
 .ms-name{display:block;margin-bottom:6px;font:400 1.7rem/1.05 var(--f-d);letter-spacing:.02em;text-transform:uppercase;background:linear-gradient(180deg,#fff3d6,#f2ad3c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ms-card p{margin:0;color:var(--muted);line-height:1.6}
 .ms-facts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
