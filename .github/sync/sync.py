@@ -11,6 +11,7 @@ What it does, every run (GitHub Actions, every hour: .github/workflows/sync-from
   3. copies the shared design files the page needs (same look on both sites);
   4. refreshes every list of MTG's streams on musathegiant.com: the Income Streams column in every page footer and
      the streams line in llms.txt; and checks that the dashboard (dashboard.html) shows the streams in the same order.
+  5. copies the Crypto Stocks Radar (mtgtribe.com/cryptostocks and its report) to musathegiant.com/cryptostocks (step 3b).
 It stops without writing anything when mtgtribe.com's page has changed so much that a step cannot be done safely, and
 says which step (the Action then fails and GitHub emails MTG), so a broken page is never published.
 
@@ -245,6 +246,7 @@ TOOLS = [('/halving/', 'Crypto Halving Countdown', 'Bitcoin, Litecoin, Bittensor
          ('/dca/', 'Bitcoin DCA Calculator', 'See what regular buying could have made, in rand or dollars.', 'i-calc'),
          ('/101/', 'Free Crypto 101 Crash Course', 'Learn the basics step by step and earn your certificate.', 'i-cap'),
          ('/cards/', 'Crypto Debit Cards Dashboard', 'Crypto cards side by side: fees, limits and coins.', 'i-card'),
+         ('/cryptostocks/', 'Crypto Stocks Radar', 'Small crypto stocks, CNTN in focus, live prices in $ or rand.', 'i-trend'),
          ('/tools/', 'Every tool in one place', 'All my free calculators and web tools, each on its own page.', 'i-globe')]
 TOOLS_HTML = '''
 <!-- FREE TOOLS: musathegiant.com's own calculators and courses -->
@@ -331,6 +333,51 @@ for p in LOCAL:
         t = '/* Copied from mtgtribe.com by .github/sync/sync.py, with musathegiant.com addresses. */\n' + t
         b = t.encode('utf-8')
     files[p] = b
+
+# ------------------------------------------------------------------ 3b. the Crypto Stocks Radar (MTG, 12 Dec 2026)
+# "Update musathegiant.com accordingly as well": the radar from mtgtribe.com/cryptostocks (CNTN in focus) also lives at
+# musathegiant.com/cryptostocks, copied every run so its research, CNTN card and design stay in step. Live prices come from
+# quotes.mtgtribe.com (it allows musathegiant.com). One address in search: the copy keeps its canonical on mtgtribe.com
+# and is not in musathegiant.com's sitemap. Links to other mtgtribe.com pages become full mtgtribe.com addresses.
+RADAR = ('/cryptostocks/', '/cryptostocks/radar.css', '/cryptostocks/radar.js', '/cryptostocks/data.json', '/cryptostocks/report/')
+
+
+def raddr(u):
+    if u.startswith('/cryptostocks/'):
+        return u
+    if u.split('?')[0] in ('/assets/favicon-32.png', '/assets/apple-touch-icon.png'):
+        return '/images/favicon.png' if 'favicon' in u else '/apple-touch-icon.png'
+    return addr(u)
+
+
+def radar(p, b):
+    if p.endswith('.css'):
+        return b
+    t = b.decode('utf-8')
+    if p.endswith('.js'):                          # links the script writes itself, such as the Canton Coin weekly button
+        return re.sub(r'href="(/[^"$]*)"', lambda m: f'href="{raddr(m.group(1))}"', t).encode('utf-8')
+    if p.endswith('.json'):
+        try:
+            d = json.loads(t)
+        except ValueError:
+            stop('cryptostocks/data.json is not valid JSON')
+        if not d.get('stocks') or not any(x.get('feature') for x in d['stocks']):
+            stop('cryptostocks/data.json looks wrong (no stocks, or no company in focus)')
+        return re.sub(r'"(/(?!cryptostocks/)[a-z][^"]*)"', lambda m: '"' + addr(m.group(1)) + '"', t).encode('utf-8')
+    if 'rel="canonical" href="https://mtgtribe.com/cryptostocks/' not in t:
+        stop(f'{p}: the radar page has no mtgtribe.com canonical any more')
+    t = re.sub(r'\b(href|src)="(/[^"]*)"', lambda m: f'{m.group(1)}="{raddr(m.group(2))}"', t)
+    t = t.replace('aria-label="MTG TRIBE home"', 'aria-label="MusaTheGiant.com home"')
+    t = t.replace('href="/dashboard.html">MTG TRIBE dashboard<', 'href="/dashboard.html">Income streams dashboard<')
+    t = t.replace('>mtgtribe.com home<', '>MusaTheGiant.com home<')
+    t = t.replace(' | MTG TRIBE</title>', ' | MusaTheGiant.com</title>')
+    t = re.sub(r'^(<!doctype html>\n)', lambda m: m.group(1) + '<!-- Copied from mtgtribe.com' + p + ' by .github/sync/sync.py. Do not edit by hand. -->\n',
+               t, count=1, flags=re.I)
+    return t.encode('utf-8')
+
+
+for p in RADAR:
+    files[p + ('index.html' if p.endswith('/') else '')] = radar(p, get(p))
 
 # ------------------------------------------------------------------ 4. every list of MTG's streams on musathegiant.com
 FOOT = (MARK_A + '<nav aria-label="Income streams"><h2>Income Streams</h2><ul>' +
