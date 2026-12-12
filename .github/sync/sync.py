@@ -170,7 +170,7 @@ s = sub(s, r'<script type="application/ld\+json">.*?</script>',
 # 2b. addresses: pictures and videos play from mtgtribe.com; the scripts and styles are copied here (step 3)
 LOCAL = ('/assets/tribe/tribe.css', '/assets/tribe/tribe-scene.js', '/assets/tribe/cntn-live.js', '/assets/tribe/to-top.js',
          '/assets/tribe/bottom-nav.js', '/assets/video-return.js', '/assets/wa-message.js', '/assets/zoom-cta.js', '/assets/updown.js')
-MAP = {'/': '/', '/dashboard/': '/dashboard.html', '/dashboard/#streams': '/#streams', '/group/': TRIBE + '/group/'}
+MAP = {'/': '/', '/dashboard/': '/dashboard.html', '/dashboard/#streams': '/#streams', '/group/': TRIBE + '/group/', '/cryptostocks/': '/cryptostocks/'}
 OWN = ('/favicon.svg', '/images/favicon.png', '/apple-touch-icon.png', '/favicon.ico')   # musathegiant.com's own icon files
 
 
