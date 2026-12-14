@@ -247,7 +247,7 @@ TOOLS = [('/halving/', 'Crypto Halving Countdown', 'Bitcoin, Litecoin, Bittensor
          ('/101/', 'Free Crypto 101 Crash Course', 'Learn the basics step by step and earn your certificate.', 'i-cap'),
          ('/cards/', 'Crypto Debit Cards Dashboard', 'Crypto cards side by side: fees, limits and coins.', 'i-card'),
          ('/cryptostocks/', 'Crypto Stocks Radar', 'Small crypto stocks, CNTN in focus, live prices in $ or rand.', 'i-trend'),
-         ('https://mtgtribe.com/path-to-1/', 'Coins: Path to $1', 'New coins under 5 cents with a fixed supply, live prices.', 'i-coins'),
+         ('https://mtgtribe.com/path-to-1/', 'Coins: Path to $1', 'New coins under 10 cents with a fixed supply, live prices.', 'i-coins'),
          ('/tools/', 'Every tool in one place', 'All my free calculators and web tools, each on its own page.', 'i-globe')]
 TOOLS_HTML = '''
 <!-- FREE TOOLS: musathegiant.com's own calculators and courses -->
