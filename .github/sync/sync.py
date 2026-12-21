@@ -150,7 +150,7 @@ ld = {
         {'@type': 'Person', '@id': SITE + '/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa The Giant'],
          'jobTitle': 'Your Digital Architect', 'url': SITE + '/', 'image': TRIBE + '/assets/tribe/mtg-photo-720.jpg?v=2',
          'description': 'MTG, Your Digital Architect: plain-English crypto education, step-by-step tutorials and free tools, and host of the MTG TRIBE.',
-         'sameAs': [TRIBE + '/', 'https://www.tiktok.com/@joinmtgtribe', 'https://www.youtube.com/@mtgtribe', 'https://t.me/mtgtribe', 'https://www.facebook.com/mtgtribe'],
+         'sameAs': [TRIBE + '/', 'https://www.tiktok.com/@musathegiant', 'https://www.youtube.com/@mtgtribe', 'https://t.me/mtgtribe', 'https://www.facebook.com/mtgtribe'],
          'knowsAbout': ['Multiple streams of income', 'Bitcoin', 'Crypto portfolios', 'Crypto debit cards', 'AI tutorials', 'Affiliate marketing', 'Crypto safety']},
         {'@type': 'WebPage', '@id': SITE + '/#webpage', 'url': SITE + '/', 'name': TITLE.replace('&amp;', '&'), 'description': DESC,
          'inLanguage': 'en-ZA', 'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': SITE + '/#mtg'}, 'author': {'@id': SITE + '/#mtg'},
