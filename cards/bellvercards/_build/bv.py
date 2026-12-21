@@ -12,7 +12,7 @@ WA = 'https://wa.me/27721714626'                        # MTG WhatsApp
 # MTG's socials (28 Oct 2026): shown on his bellveraffiliates.com pages only, never on musathegiant.com or team/client pages
 TG = 'https://t.me/mtgtribe'   # MTG's Telegram (29 Oct 2026; was t.me/MusaTheGiant_MTG), for when WhatsApp blocks him: same rule as the socials, bellveraffiliates.com MTG pages only
 TRIBE_GROUP = 'https://mtgtribe.com/group'   # MTG TRIBE WhatsApp group (3 Nov 2026): a redirect page, so a reset invite only needs mtgtribe.com/group/ updated
-MTG_SOCIALS = [('wa', 'WhatsApp', 'https://wa.me/27721714626'), ('group', 'MTG TRIBE', TRIBE_GROUP), ('telegram', 'Telegram', TG), ('tiktok', 'TikTok', 'https://www.tiktok.com/@joinmtgtribe'), ('youtube', 'YouTube', 'https://www.youtube.com/@mtgtribe')]
+MTG_SOCIALS = [('wa', 'WhatsApp', 'https://wa.me/27721714626'), ('group', 'MTG TRIBE', TRIBE_GROUP), ('telegram', 'Telegram', TG), ('tiktok', 'TikTok', 'https://www.tiktok.com/@musathegiant'), ('youtube', 'YouTube', 'https://www.youtube.com/@mtgtribe')]
 WA_MSG = WA + '?text=' + 'Hi%20MTG%2C%20I%20am%20interested%20in%20the%20Bellver%20Card.%20Can%20you%20help%20me%20get%20started%3F'
 YT_27 = '_Ptm2Bj6gm4'
 YT_WEBINAR = 'jeB_kZinnCg'
@@ -480,9 +480,9 @@ def footer(here):
 
 
 PERSON = {"@type": "Person", "@id": MTG_SITE + "/#mtg", "name": "Musa The Giant", "alternateName": ["MTG", "Musa the Giant"], "url": MTG_SITE + "/", "image": MTG_SITE + "/images/mtg-profile.jpg",
-          "sameAs": ["https://www.facebook.com/mtgtribe", "https://www.tiktok.com/@joinmtgtribe", "https://www.youtube.com/@mtgtribe", "https://t.me/mtgtribe"]}
+          "sameAs": ["https://www.facebook.com/mtgtribe", "https://www.tiktok.com/@musathegiant", "https://www.youtube.com/@mtgtribe", "https://t.me/mtgtribe"]}
 if TARGET == 'bva':
-    PERSON["sameAs"] = PERSON["sameAs"] + ["https://www.tiktok.com/@joinmtgtribe", "https://www.youtube.com/@mtgtribe"]
+    PERSON["sameAs"] = PERSON["sameAs"] + ["https://www.tiktok.com/@musathegiant", "https://www.youtube.com/@mtgtribe"]
 
 
 def team_trail(trail):
