@@ -241,6 +241,9 @@ STREAMS = f'''{MARK_A}
 </section>
 {MARK_B}
 '''
+# An icon the mtgtribe.com home page sprite does not carry is drawn inline (the shield of mtgtribe.com's dashboard, 21 Dec 2026)
+SHIELD = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>')
 TOOLS = [('/halving/', 'Crypto Halving Countdown', 'Bitcoin, Litecoin, Bittensor and more, live to the second.', 'i-trend'),
          ('/converter/', 'Dollar to Rand and Bitcoin Converter', 'Live USD/ZAR and BTC/ZAR rates, both ways.', 'i-coins'),
          ('/dca/', 'Bitcoin DCA Calculator', 'See what regular buying could have made, in rand or dollars.', 'i-calc'),
@@ -248,7 +251,13 @@ TOOLS = [('/halving/', 'Crypto Halving Countdown', 'Bitcoin, Litecoin, Bittensor
          ('/cards/', 'Crypto Debit Cards Dashboard', 'Crypto cards side by side: fees, limits and coins.', 'i-card'),
          ('/cryptostocks/', 'Crypto Stocks Radar', 'Small crypto stocks, CNTN in focus, live prices in $ or rand.', 'i-trend'),
          ('https://mtgtribe.com/path-to-1/', 'Coins: Path to $1', 'New coins under 10 cents with a fixed supply, live prices.', 'i-coins'),
+         ('https://mtgtribe.com/quantum-resistant/', 'Quantum Resistant Coins', 'About 100 coins checked: which are quantum resistant today, live prices.', SHIELD),
          ('/tools/', 'Every tool in one place', 'All my free calculators and web tools, each on its own page.', 'i-globe')]
+def tool_icon(ic):
+    """a sprite id from the home page (#i-...), or an inline icon such as SHIELD"""
+    return ic if ic.startswith('<') else f'<svg class="ic" aria-hidden="true"><use href="#{ic}"/></svg>'
+
+
 TOOLS_HTML = '''
 <!-- FREE TOOLS: musathegiant.com's own calculators and courses -->
 <section class="sec ms-tools" id="tools" aria-labelledby="ms-t-h">
@@ -260,7 +269,7 @@ TOOLS_HTML = '''
    <p class="lede rv" style="--d:2">Calculators, countdowns and a free course that do the maths for you, so every decision starts with the facts.</p>
   </div>
   <div class="ms-tgrid">''' + ''.join(
-    f'<a class="ms-tool glass rv" style="--d:{i % 3}" href="{u}"><span class="ms-ti"><svg class="ic" aria-hidden="true"><use href="#{ic}"/></svg></span>'
+    f'<a class="ms-tool glass rv" style="--d:{i % 3}" href="{u}"><span class="ms-ti">{tool_icon(ic)}</span>'
     f'<span><b>{esc(t)}</b><small>{esc(d)}</small></span><svg class="ic ms-ta" aria-hidden="true"><use href="#i-arrow"/></svg></a>'
     for i, (u, t, d, ic) in enumerate(TOOLS)) + '''</div>
  </div>
