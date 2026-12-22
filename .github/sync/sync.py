@@ -251,6 +251,7 @@ TOOLS = [('/halving/', 'Crypto Halving Countdown', 'Bitcoin, Litecoin, Bittensor
          ('/cards/', 'Crypto Debit Cards Dashboard', 'Crypto cards side by side: fees, limits and coins.', 'i-card'),
          ('/cryptostocks/', 'Crypto Stocks Radar', 'Small crypto stocks, CNTN in focus, live prices in $ or rand.', 'i-trend'),
          ('https://mtgtribe.com/path-to-1/', 'Coins: Path to $1', 'New coins under 10 cents with a fixed supply, live prices.', 'i-coins'),
+         ('https://mtgtribe.com/accumulation-radar/', 'Accumulation Radar', '21 bigger coins and how far each is from its peak, live prices.', 'i-trend'),
          ('https://mtgtribe.com/quantum-resistant/', 'Quantum Resistant Coins', 'About 100 coins checked: which are quantum resistant today, live prices.', SHIELD),
          ('/tools/', 'Every tool in one place', 'All my free calculators and web tools, each on its own page.', 'i-globe')]
 def tool_icon(ic):
