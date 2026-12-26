@@ -244,6 +244,8 @@ STREAMS = f'''{MARK_A}
 # An icon the mtgtribe.com home page sprite does not carry is drawn inline (the shield of mtgtribe.com's dashboard, 21 Dec 2026)
 SHIELD = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
           '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>')
+BOOK = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>')
 TOOLS = [('/halving/', 'Crypto Halving Countdown', 'Bitcoin, Litecoin, Bittensor and more, live to the second.', 'i-trend'),
          ('/converter/', 'Dollar to Rand and Bitcoin Converter', 'Live USD/ZAR and BTC/ZAR rates, both ways.', 'i-coins'),
          ('/dca/', 'Bitcoin DCA Calculator', 'See what regular buying could have made, in rand or dollars.', 'i-calc'),
@@ -253,9 +255,10 @@ TOOLS = [('/halving/', 'Crypto Halving Countdown', 'Bitcoin, Litecoin, Bittensor
          ('https://mtgtribe.com/path-to-1/', 'Coins: Path to $1', 'New coins under 10 cents with a fixed supply, live prices.', 'i-coins'),
          ('https://mtgtribe.com/accumulation-radar/', 'Accumulation Radar', '21 bigger coins and how far each is from its peak, live prices.', 'i-trend'),
          ('https://mtgtribe.com/quantum-resistant/', 'Quantum Resistant Coins', 'About 100 coins checked: which are quantum resistant today, live prices.', SHIELD),
+         ('https://mtgtribe.com/neuralbet/', 'Neural Bet Guide', 'An independent guide in plain words, with a free simulator.', BOOK),
          ('/tools/', 'Every tool in one place', 'All my free calculators and web tools, each on its own page.', 'i-globe')]
 def tool_icon(ic):
-    """a sprite id from the home page (#i-...), or an inline icon such as SHIELD"""
+    """a sprite id from the home page (#i-...), or an inline icon such as SHIELD or BOOK"""
     return ic if ic.startswith('<') else f'<svg class="ic" aria-hidden="true"><use href="#{ic}"/></svg>'
 
 
