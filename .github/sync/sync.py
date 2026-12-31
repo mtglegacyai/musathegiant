@@ -120,7 +120,7 @@ s = page
 TITLE = 'MTG | Your Digital Architect: Multiple Streams of Income, Crypto &amp; AI | MusaTheGiant.com'
 DESC = ('MTG, Your Digital Architect: ' + str(len(streams)) + ' income streams explained step by step, free crypto tools and calculators, and the MTG TRIBE. Learn first, then decide.')
 OGT = 'MTG | Multiple Streams of Income, Explained Step by Step'
-OGD = 'Your Digital Architect: ' + ', '.join(x['name'] for x in streams[:4]) + ' and more, plus free crypto tools. Learn first, then decide.'
+OGD = 'Your Digital Architect: ' + ', '.join(x['name'] for x in streams[:4]) + (' and more' if len(streams) > 4 else '') + ', plus free crypto tools. Learn first, then decide.'
 s = sub(s, r'<title>.*?</title>', f'<title>{TITLE}</title>', 'title')
 s = sub(s, r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(DESC)}">', 'description')
 s = sub(s, r'<meta name="author" content="[^"]*">', '<meta name="author" content="MTG (Musa The Giant)">', 'author')
@@ -235,7 +235,7 @@ STREAMS = f'''{MARK_A}
    <h2 class="display rv" style="--d:1" id="ms-s-h"><span class="silver-text">{len(streams)} streams.</span> <span class="gold-text">One plan.</span></h2>
    <p class="lede rv" style="--d:2">Ranked by how much I use them right now. Read each guide first, then decide if it fits your budget and goals. A stream that stops performing makes way for the next best one.</p>
   </div>
-  <div class="ms-grid">{"".join(cards)}</div>
+  <div class="ms-grid{" ms-two" if len(streams) in (2, 4) else ""}">{"".join(cards)}</div>
   <div class="more rv"><a class="btn btn-gold ring" href="/dashboard.html"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-dash"/></svg></span>Open the income streams dashboard<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
  </div>
 </section>
@@ -286,6 +286,7 @@ CSS = '''<style>
 /* musathegiant.com's own sections (written by .github/sync/sync.py), in the mtgtribe.com design */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;margin-top:36px}
+@media (min-width:760px){.ms-grid.ms-two{grid-template-columns:repeat(2,minmax(0,1fr))}}   /* 4 streams: two rows of two, no gap */
 .ms-card{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:24px;border-radius:24px;
   background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.14),0 24px 50px rgba(0,0,0,.4)}
 .ms-card.ms-top{box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.55),inset 0 1px 0 rgba(255,255,255,.18),0 0 50px rgba(var(--gold-rgb),.14),0 24px 50px rgba(0,0,0,.45)}
@@ -429,7 +430,7 @@ dash = open(os.path.join(ROOT, 'dashboard.html'), encoding='utf-8').read()
 want = [x['name'].split(' ')[0].lower() for x in streams]
 pos = []
 for x in streams:
-    key = {'bellver': r'id="cryptocards"|id="bellver"', 'clickbaitpays': r'id="clickbait"|id="clickbaitpays"',
+    key = {'bellver': r'id="cryptocards"|id="bellver"',
            'bitcoinwealth': r'id="bitcoin"|id="bitcoinwealth"'}.get(x['id'], f'id="{x["id"]}"')
     m = re.search(r'<(section|article|div)[^>]*(' + key + ')', dash)
     pos.append(m.start() if m else -1)

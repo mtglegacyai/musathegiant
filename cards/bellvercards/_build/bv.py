@@ -36,7 +36,7 @@ PARTNER_MSG = WA + '?text=' + 'Hi%20MTG%2C%20I%20have%20a%20question%20about%20t
 # ---- MTG's other referral links (exchanges for onboarding, traffic for builders). Team pages only show a member's own links.
 VALR = 'https://www.valr.com/invite/VAKM6VZY'
 BINANCE = 'https://account.binance.com/register?ref=11139868&?registerChannel=user_center'
-CBP = 'https://clickbaitpaysus.com'
+CBP = ''  # off every page since 31 Dec 2026 (MTG): with no link, the traffic boxes are left out
 
 import hashlib, os
 
@@ -326,7 +326,7 @@ def dash_footer(here):
         return team_dash_footer(here)
     return f'''<footer class="dfoot"><div class="wrap">
   {socials_row('fsoc dsoc')}
-  <div class="disc">Bellver Card is a product of Bellver Markets Ltd. This guide is run independently by MTG and is not the official Bellver website or back office. Order buttons link to app.bellvercards.com with MTG's referral code, and the VALR, Binance and ClickBaitPays buttons are MTG's referral links too, so MTG may earn a commission at no extra cost to you. Prices, fees and the compensation plan come from Bellver's official documents (version 08/2026) and can change. Rewards depend on real card activity and are never guaranteed. Nothing here is financial, tax or legal advice. Read the <a href="{L('/affiliate-disclosure.html', here)}">Affiliate Disclosure</a>, <a href="{L('/earnings-disclaimer.html', here)}">Earnings Disclaimer</a> and <a href="{L('/risk-disclaimer.html', here)}">Risk Disclaimer</a>.</div>
+  <div class="disc">Bellver Card is a product of Bellver Markets Ltd. This guide is run independently by MTG and is not the official Bellver website or back office. Order buttons link to app.bellvercards.com with MTG's referral code, and the VALR and Binance buttons are MTG's referral links too, so MTG may earn a commission at no extra cost to you. Prices, fees and the compensation plan come from Bellver's official documents (version 08/2026) and can change. Rewards depend on real card activity and are never guaranteed. Nothing here is financial, tax or legal advice. Read the <a href="{L('/affiliate-disclosure.html', here)}">Affiliate Disclosure</a>, <a href="{L('/earnings-disclaimer.html', here)}">Earnings Disclaimer</a> and <a href="{L('/risk-disclaimer.html', here)}">Risk Disclaimer</a>.</div>
   <div class="ftr-bot"><span>© <span data-year>2026</span> MTG | Musa The Giant. <a href="{L('/privacy-policy.html', here)}">Privacy</a> &nbsp; <a href="{L('/terms-of-use.html', here)}">Terms</a></span><span class="sig">Let's Get This Crypto! 💰 Crypto-Regards, MTG 👑</span></div>
  </div></footer>'''
 
@@ -470,7 +470,7 @@ def footer(here):
    </div>
    {html}
   </div>
-  <div class="disc">Bellver Card is a product of Bellver Markets Ltd. This site is run independently by MTG and is not the official Bellver website. Order buttons link to app.bellvercards.com with MTG's referral code, and the VALR, Binance and ClickBaitPays buttons are MTG's referral links too, so MTG may earn a commission at no extra cost to you. Prices, fees and the compensation plan come from Bellver's official documents (version 08/2026) and can change. Rewards depend on real card activity and are never guaranteed. Nothing here is financial, tax or legal advice. Read the <a href="{L('/affiliate-disclosure.html', here)}">Affiliate Disclosure</a>, <a href="{L('/earnings-disclaimer.html', here)}">Earnings Disclaimer</a> and <a href="{L('/risk-disclaimer.html', here)}">Risk Disclaimer</a>.</div>
+  <div class="disc">Bellver Card is a product of Bellver Markets Ltd. This site is run independently by MTG and is not the official Bellver website. Order buttons link to app.bellvercards.com with MTG's referral code, and the VALR and Binance buttons are MTG's referral links too, so MTG may earn a commission at no extra cost to you. Prices, fees and the compensation plan come from Bellver's official documents (version 08/2026) and can change. Rewards depend on real card activity and are never guaranteed. Nothing here is financial, tax or legal advice. Read the <a href="{L('/affiliate-disclosure.html', here)}">Affiliate Disclosure</a>, <a href="{L('/earnings-disclaimer.html', here)}">Earnings Disclaimer</a> and <a href="{L('/risk-disclaimer.html', here)}">Risk Disclaimer</a>.</div>
   <div class="ftr-bot"><span>© <span data-year>2026</span> MTG | Musa The Giant. <a href="{L('/privacy-policy.html', here)}">Privacy</a> &nbsp; <a href="{L('/terms-of-use.html', here)}">Terms</a></span><span class="sig">Let's Get This Crypto! 💰 Crypto-Regards, MTG 👑</span></div>
  </div>
 </footer>
