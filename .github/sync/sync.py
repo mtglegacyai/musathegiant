@@ -159,10 +159,10 @@ ld = {
         {'@type': 'ItemList', '@id': SITE + '/#streams', 'name': "MTG's income streams, in his order", 'numberOfItems': len(streams),
          'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': x['name'], 'description': x['tag'],
                               'url': (SITE + surl(x)) if not ext(surl(x)) else surl(x)} for i, x in enumerate(streams)]},
-        {'@type': 'VideoObject', '@id': SITE + '/#invite', 'name': 'Join the MTG TRIBE: an invite from MTG',
-         'description': 'MTG, Your Digital Architect, invites you into the MTG TRIBE, a WhatsApp community of action takers, and shows how to join at mtgtribe.com/group.',
-         'thumbnailUrl': TRIBE + '/assets/mtg-tribe-invite-cover.webp', 'contentUrl': TRIBE + '/assets/mtg-tribe-invite.mp4',
-         'uploadDate': '2026-11-05T00:00:00+02:00', 'duration': 'PT2M48S', 'inLanguage': 'en'},
+        {'@type': 'VideoObject', '@id': SITE + '/#invite', 'name': 'What Is The MTG TRIBE? An Invite From MTG To His Free WhatsApp Community',
+         'description': 'MTG, Your Digital Architect, invites you into the MTG TRIBE, his free WhatsApp community of action takers: what it is, what members do together, the honest part, respect, never giving up, and how to join at mtgtribe.com/group.',
+         'thumbnailUrl': TRIBE + '/assets/mtg-tribe-whatsapp-community-invite-cover.webp', 'contentUrl': 'https://media.mtgtribe.com/tribe/media/mtg-tribe-whatsapp-community-invite.mp4',
+         'uploadDate': '2027-01-01T22:30:00+02:00', 'duration': 'PT4M35S', 'inLanguage': 'en'},
     ]}
 s = sub(s, r'<script type="application/ld\+json">.*?</script>',
         lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>', 'structured data')
